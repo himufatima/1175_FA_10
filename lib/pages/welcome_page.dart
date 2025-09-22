@@ -14,7 +14,7 @@ class WelcomePage extends StatelessWidget {
         body: Stack(
             children:[
               Positioned.fill(
-                  child: Image.asset("image/aaa.jpg",fit: BoxFit.cover,)
+                  child: Image.asset("image/aa.jpg",fit: BoxFit.cover,)
               ),
               Center(
                 child: Column(
@@ -22,18 +22,18 @@ class WelcomePage extends StatelessWidget {
                     SizedBox(
                       height : height*0.4,
                     ),
-                    Text("Welcome back",
+                    Text("Daily Task Remainder",
                       style: TextStyle(fontSize: 24,fontWeight: FontWeight.bold,color: Colors.black),),
                     SizedBox(
                       height : height*0.015,
                     ),
-                    Text("Enter your details"),
+                    Text("The More You Delay\n The More You Pay"),
                     SizedBox(
-                      height : height*0.4,
+                      height : height*0.35,
                     ),
                     ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.deepPurple,
+                          backgroundColor: Colors.teal,
                           foregroundColor: Colors.white,
                           minimumSize: Size(200, 50),
                           shape: RoundedRectangleBorder(

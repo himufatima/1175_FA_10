@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:untitled15/auth/auth_service.dart';
+import 'package:untitled15/pages/profile_page.dart';
+import 'package:untitled15/pages/project.dart';
 import 'package:untitled15/pages/signup_page.dart';
+
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
@@ -8,6 +12,35 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final authService = AuthService();
+
+  void login()async{
+    final email = _emailController.text;
+    final password = _passwordController.text;
+
+    try{
+      await authService.signInWithEmailPassword(email, password);
+      if(mounted){
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text("Login Successful")));
+      }
+      Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => ProfilePage()),);
+    }catch(e){
+      if(mounted){
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text("Error: $e")));
+      }
+
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -17,7 +50,7 @@ class _LoginPageState extends State<LoginPage> {
         body: Stack(
             children: [
               Positioned.fill(
-                  child: Image.asset("image/aaa.jpg",fit: BoxFit.cover,)
+                  child: Image.asset("image/aa.jpg",fit: BoxFit.cover,)
               ),
               Positioned(
                   top: 40,
@@ -44,7 +77,7 @@ class _LoginPageState extends State<LoginPage> {
                       child: Container(
                         padding: EdgeInsets.all(20),
                         decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: Colors.white38,
                             borderRadius: BorderRadius.only(
                               topLeft: Radius.circular(20),
                               topRight: Radius.circular(20),
@@ -53,30 +86,32 @@ class _LoginPageState extends State<LoginPage> {
                         child: Column(
                           children: [
                             SizedBox(
-                              height : height*0.017,
+                              height : height*0.025,
                             ),
                             Text("Welcome",
-                              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,color: Colors.deepPurple),
+                              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold,color: Colors.black),
                             ),
                             SizedBox(
                               height : height*0.05,
                             ),
                             TextField(
+                              controller: _emailController,
                               decoration: InputDecoration(
                                   labelText: "Email",
                                   border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(09),
+                                    borderRadius: BorderRadius.circular(20),
                                   )
                               ),
                             ),
                             SizedBox(
-                              height : height*0.017,
+                              height : height*0.025,
                             ),
                             TextField(
+                              controller: _passwordController,
                               decoration: InputDecoration(
                                   labelText: "Password",
                                   border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(09),
+                                    borderRadius: BorderRadius.circular(20),
                                   )
                               ),
                             ),
@@ -85,14 +120,18 @@ class _LoginPageState extends State<LoginPage> {
                             ),
                             ElevatedButton(
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.deepPurple,
+                                  backgroundColor: Colors.transparent,
                                   foregroundColor: Colors.white,
                                   minimumSize: Size(200, 50),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                 ),
-                                onPressed: (){}, child: Text("Sign In")),
+                                onPressed: (){
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(builder: (context)=>TaskApp()),);
+                                }, child: Text("Sign In")),
                             SizedBox(
                               height : height*0.015,
                             ),
